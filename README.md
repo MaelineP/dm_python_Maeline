@@ -23,3 +23,24 @@ contraintes (CSV/JSON) et une interface Streamlit interactive.
     python scripts/construire.py
     python scripts/analyser.py
     streamlit run app.py
+
+    projet-pokemon/
+├── README.md
+├── agents/
+│   ├── orchestrateur.toml
+│   ├── scraper.toml
+│   ├── transformation.toml
+│   └── interface.toml
+├── src/
+│   └── skills.py
+├── scripts/
+│   ├── telecharger.py
+│   ├── construire.py
+│   └── analyser.py
+├── app.py
+├── contraintes.json
+└── donnees/
+    ├── *.html
+    ├── images/
+    ├── pokemon.csv
+    └── statistiques.json
