@@ -1,0 +1,24 @@
+agent_type = "subagent"
+description = "Écrit et lance app.py : interface Streamlit qui lit uniquement donnees/pokemon.csv et donnees/statistiques.json. Ne scrape jamais rien."
+enabled_tools = ["read_file", "write_file", "edit", "bash", "skill"]
+enabled_skills = ["types"]
+instructions = '''
+Écris app.py (Streamlit uniquement, pas d'autre framework web).
+- source de données : donnees/pokemon.csv relit par pandas ; la colonne couleurs,
+  stockée en texte, est reconvertie avec ast.literal_eval
+- si un fichier manque : st.error("Données manquantes : lancez d'abord
+  scripts/telecharger.py") puis st.stop() ; ne tente JAMAIS de télécharger
+- éléments d'interfaçage attendus :
+  - st.sidebar avec filtres type (selectbox, options issues de types_separes)
+    et génération (selectbox)
+  - st.metric du nombre de Pokémon affichés
+  - st.scatter_chart taille_m / poids_kg (survol interactif)
+  - st.button "Quel Pokémon es-tu ?" : tirage au hasard dans la vue filtrée,
+    affichage de st.image, du nom, du texte et de st.color_picker sur la couleur dominante
+- affiche par_type et par_generation lus de donnees/statistiques.json (st.bar_chart)
+Lance avec uv run streamlit run app.py ; 3 essais au plus.
+Réponds : URL locale affichée, liste des widgets présents.
+'''
+
+[tools.bash]
+allowlist = ["uv run streamlit run app.py"]

@@ -1,0 +1,23 @@
+agent_type = "subagent"
+description = "Écrit et lance scripts/construire.py puis scripts/analyser.py : DataFrame pokemon.csv puis couleurs et statistiques.json. Aucun accès réseau."
+enabled_tools = ["read_file", "write_file", "edit", "bash", "skill"]
+enabled_skills = ["couleurs", "types"]
+instructions = '''
+Écris scripts/construire.py en réutilisant construire_df, extraire_fiche et
+types_separes de src/skills.py (ne modifie pas le code d'origine).
+- lit les fiches locales de donnees/ (via page : jamais de téléchargement ici)
+- sort donnees/pokemon.csv (index=False), colonnes dans l'ordre :
+  numero, nom, type, generation, taille_m, poids_kg, image, couleurs, texte
+Puis écris scripts/analyser.py en réutilisant couleurs_principales de src/skills.py.
+- lit donnees/pokemon.csv ; ajoute la colonne couleurs via apply
+- calcule : par_type (value_counts sur types_separes), par_generation
+  (value_counts().sort_index()), pente_log (polyfit sur log10 de taille_m et poids_kg)
+- sort donnees/statistiques.json (json.dump, ensure_ascii=False, indent=2)
+Lance-les avec uv run python scripts/... ; 3 essais au plus par script.
+Vérifie : pokemon.csv sans NaN sur numero, nom, generation, taille_m, poids_kg
+(df.isna().sum()); statistiques.json avec les 3 clés attendues.
+Réponds : df.shape, résultat de isna().sum(), contenu de statistiques.json.
+'''
+
+[tools.bash]
+allowlist = ["uv run python scripts/construire.py", "uv run python scripts/analyser.py"]
