@@ -43,11 +43,7 @@ Voici la liste des fonctions :
 - `couleur_principale` : utilse pour les données couleurs à rajouter et pour les données quantitatives. 
 - `construire_df` : liste les adresses et créer le DataFrame 
 
-## Garde-fous
-[les règles de contraintes.json]
-
-Vous rendrez une description de la structure agentique dans le readme.md du repo. Décrivez les skills et les agents en justifiant leur existence / utilité. Imposez la création de scripts intermédiaires, afin d'éviter que ce soit le LLM qui fasse tout le boulot.
-
+J'ai eu un peu de mal à savoir comment mettre toutes les fonctions dans les skills où si je devais les répartir selon les agents. Je pense que comme il s'agit de fonctions python, elles doivent être stockers dans un fichier `.py`. J'ai donc créer un fichier `skills.py` pour contenir toutes les fonctions.
 
 ## Utilisation
     python scripts/telecharger.py
