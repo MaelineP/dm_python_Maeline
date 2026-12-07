@@ -1,14 +1,14 @@
 agent_type = "subagent"
-description = "Écrit et lance scripts/construire.py puis scripts/analyser.py : DataFrame pokemon.csv puis couleurs et statistiques.json. Aucun accès réseau."
+description = "Écrit et lance scripts/construire.py puis scripts/analyser.py : DataFrame pokemon.csv puis couleurs et statistiques."
 enabled_tools = ["read_file", "write_file", "edit", "bash", "skill"]
-enabled_skills = ["couleurs", "types"]
+enabled_skills = ["skills.py"]
 instructions = '''
 Écris scripts/construire.py en réutilisant construire_df, extraire_fiche et
-types_separes de src/skills.py (ne modifie pas le code d'origine).
-- lit les fiches locales de donnees/ (via page : jamais de téléchargement ici)
-- sort donnees/pokemon.csv (index=False), colonnes dans l'ordre :
+types_separes de skills.py (ne modifie pas le code d'origine).
+- lit les fiches locales de donnees/ (via page : ne télécharge pas)
+- sort donnees/pokemon.csv, colonnes dans l'ordre :
   numero, nom, type, generation, taille_m, poids_kg, image, couleurs, texte
-Puis écris scripts/analyser.py en réutilisant couleurs_principales de src/skills.py.
+Puis écris scripts/analyser.py en réutilisant couleurs_principales de skills.py.
 - lit donnees/pokemon.csv ; ajoute la colonne couleurs via apply
 - calcule : par_type (value_counts sur types_separes), par_generation
   (value_counts().sort_index()), pente_log (polyfit sur log10 de taille_m et poids_kg)

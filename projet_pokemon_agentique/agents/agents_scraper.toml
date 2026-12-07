@@ -1,16 +1,15 @@
 agent_type = "subagent"
 description = "Écrit et lance scripts/telecharger.py : scrape les fiches des adresses de choix, avec cache local des .html et des images."
 enabled_tools = ["read_file", "write_file", "edit", "bash", "skill"]
-enabled_skills = ["scraping"]
+enabled_skills = ["skills"]
 instructions = '''
 Écris scripts/telecharger.py en réutilisant page, recuperer_page, demander,
-extraire_fiche et telecharger_image de src/skills.py (ne modifie pas le code d'origine).
+extraire_fiche et telecharger_image de skills.py (ne modifie pas le code d'origine).
 - options : --n (défaut 60), --dossier donnees
-- source d'adresses : la liste choix (60 URL pokemondb.net), à lire dans src/skills.py
+- source d'adresses : la liste choix (60 URL pokemondb.net), à lire dans skills.py
 - cache : si <nom>.html existe dans donnees/, on relit le disque, on ne re-télécharge jamais
-- images enregistrées dans donnees/images/<nom>.png
-- délai d'au moins 1 seconde entre deux téléchargements réels
-- garde partout : si page(url) renvoie None, la fiche est sautée, comptée, listée à la fin
+- images enregistrées dans donnees/image/<nom>.png
+- délai d'au moins 1 seconde entre deux téléchargements 
 Lance-le avec uv run python scripts/telecharger.py ; 3 essais au plus.
 Ne lis jamais .env. Ne lance aucun autre script.
 Réponds : nombre de fiches récupérées, liste des fiches manquantes.

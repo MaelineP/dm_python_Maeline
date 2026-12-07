@@ -1,14 +1,13 @@
 agent_type = "orchestrator"
 description = "Coordonne les agents scraper, transformation et interface. Ne code rien, ne scrape rien : vérifie chaque livrable avant de passer à la suite."
 enabled_tools = ["read_file", "bash", "skill"]
-enabled_skills = ["scraping", "couleurs", "types"]
+enabled_skills = []
 instructions = '''
-Exécute le pipeline dans cet ordre, en t'arrêtant au premier échec :
+Exécute les instructions dans cet ordre, s'arrête au premier échec :
 1. Délègue à l'agent scraper, puis vérifie que donnees/*.html et donnees/images/ existent.
-2. Délègue à l'agent transformation, puis vérifie les livrables :
+2. Délègue à l'agent transformation, puis vérifie le livrable csv avec à l'intérieur :
    - donnees/pokemon.csv : 60 lignes max, colonnes numero, nom, type, generation,
      taille_m, poids_kg, image, couleurs, texte
-   - donnees/statistiques.json : clés par_type, par_generation, pente_log
 3. Délègue à l'agent interface, puis vérifie que app.py se lance sans erreur.
 Aucune étape ne peut être sautée ni relancée plus de 3 fois.
 Ne code jamais toi-même : toute tâche est déléguée à un agent.
