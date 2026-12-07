@@ -43,7 +43,7 @@ Voici la liste des fonctions :
 - `couleur_principale` : utilse pour les données couleurs à rajouter et pour les données quantitatives. 
 - `construire_df` : liste les adresses et créer le DataFrame 
 
-J'ai eu un peu de mal à savoir comment mettre toutes les fonctions dans les skills où si je devais les répartir selon les agents. Je pense que comme il s'agit de fonctions python, elles doivent être stockers dans un fichier `.py`. J'ai donc créer un fichier `skills.py` pour contenir toutes les fonctions.
+J'ai eu un peu de mal à savoir comment mettre toutes les fonctions dans les skills ou comment les répartir selon les agents. Je pense que comme il s'agit de fonctions python, elles doivent être stockers dans un fichier `.py`. J'ai donc créer un fichier `skills.py` pour contenir toutes les fonctions.
 
 ## Utilisation
     python scripts/telecharger.py
